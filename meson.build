@@ -6,7 +6,7 @@ message('Target platform: ' + target_platform)
 target_arch = get_option('arch')
 if target_arch == 'any'
 	target_arch = 'x64'
-else target_arch == 'arm64-v8a'
+elif target_arch == 'arm64-v8a'
 	target_arch = 'ARM64'
 endif
 buildtype = get_option('buildtype')
