@@ -7,6 +7,16 @@ target_arch = get_option('arch')
 if target_arch == 'any'
 	target_arch = 'x64'
 endif
+if target_platform == 'windows_universal'
+	# UWP folders: x64, x86, ARM64 (ARM32 is not built)
+	if target_arch == 'arm64'
+		target_arch = 'ARM64'
+	elif target_arch not in ['x64', 'x86']
+		error('angle: unsupported arch "' + target_arch + '" for windows_universal (use x64, x86, arm64 or any)')
+	endif
+elif target_arch == 'arm64'
+	target_arch = 'ARM64'
+endif
 buildtype = get_option('buildtype')
 
 target_dir_name = ''
