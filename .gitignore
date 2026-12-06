@@ -1,2 +1,5 @@
 *.pdb
 .meson-subproject-wrap-hash.txt
+.work/
+__pycache__/
+*.pyc
